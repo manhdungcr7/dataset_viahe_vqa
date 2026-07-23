@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Sidewalk VQA — Hệ thống hỏi đáp trên ảnh vi phạm vỉa hè</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/style.css?v=3" />
+</head>
+<body>
+  <div class="app-shell">
+
+    <!-- ===== Header ===== -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 20h16M4 20V9l8-5 8 5v11M9 20v-6h6v6" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-title">Sidewalk VQA</div>
+          <div class="brand-sub">Hỏi đáp trên ảnh (VQA) về vi phạm sử dụng vỉa hè</div>
+        </div>
+      </div>
+      <span class="model-chip"><span class="dot dot-live"></span>PhoBERT + ViT-L/14 · Fine-tune + Focal</span>
+    </header>
+
+    <!-- ===== Main ===== -->
+    <main class="main-grid">
+
+      <!-- LEFT: upload + question picker -->
+      <section class="panel upload-panel">
+        <div class="panel-head">
+          <h2>1. Ảnh đầu vào</h2>
+          <p>Tải lên ảnh vỉa hè cần hỏi.</p>
+        </div>
+
+        <div id="dropzone" class="dropzone">
+          <input id="fileInput" type="file" accept="image/*" hidden />
+          <div id="dzEmpty" class="dz-empty">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 16V4M12 4l-4 4M12 4l4 4" stroke="#7d8aa3" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M20 16v2a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2" stroke="#7d8aa3" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <div class="dz-title">Kéo thả ảnh vào đây</div>
+            <div class="dz-sub">hoặc <span class="dz-link">chọn từ máy</span> · JPG, PNG</div>
+          </div>
+          <img id="dzPreview" class="dz-preview" hidden />
+        </div>
+
+        <div class="panel-head" style="margin-top:22px">
+          <h2>2. Chọn câu hỏi</h2>
+          <p>Mô hình chỉ được huấn luyện trên đúng 10 câu hỏi cố định sau.</p>
+        </div>
+        <div id="questionList" class="question-list"></div>
+
+        <button id="askBtn" class="btn-primary" disabled>
+          <span id="askBtnLabel">Trả lời</span>
+          <span id="askBtnSpinner" class="spinner" hidden></span>
+        </button>
+        <button id="askAllBtn" class="btn-secondary" disabled>Trả lời tất cả 10 câu</button>
+      </section>
+
+      <!-- RIGHT: Q&A history -->
+      <section class="panel results-panel">
+        <div class="panel-head panel-head-row">
+          <div>
+            <h2>3. Hỏi &amp; Đáp</h2>
+            <p>Câu trả lời của mô hình sẽ hiện lần lượt tại đây.</p>
+          </div>
+          <button id="clearBtn" class="btn-ghost" hidden>Xoá lịch sử</button>
+        </div>
+
+        <div id="emptyState" class="empty-state">
+          <svg width="52" height="52" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M8 10h8M8 14h5" stroke="#d7dce6" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M21 12c0 4.4-4 8-9 8-1.3 0-2.5-.2-3.6-.6L3 21l1.7-4.3C3.6 15.4 3 13.8 3 12c0-4.4 4-8 9-8s9 3.6 9 8Z" stroke="#d7dce6" stroke-width="1.6" stroke-linejoin="round"/>
+          </svg>
+          <div>Tải ảnh lên và chọn 1 câu hỏi để bắt đầu</div>
+        </div>
+
+        <div id="qaHistory" class="qa-history" hidden></div>
+      </section>
+
+    </main>
+
+    <footer class="footer">
+      Đồ án môn học — Xây dựng bộ dữ liệu VQA về vi phạm vỉa hè tại Việt Nam ·
+      Mô hình: PhoBERT + CLIP ViT-L/14 (fine-tune + Focal), chạy CPU
+    </footer>
+  </div>
+
+  <script src="/static/script.js?v=3"></script>
+</body>
+</html>
